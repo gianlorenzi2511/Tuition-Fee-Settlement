@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>
+    <meta charset="UTF-8">
+    <title>Tuition Fee Settlement</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .box {
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            margin-top: 15px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Tuition Fee Settlement</h2>
+
+    <label>Tuition Fee</label>
+    <input type="number" id="tuition">
+
+    <label>Initial Payment</label>
+    <input type="number" id="payment">
+
+    <button onclick="compute()">Compute Balance</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function compute() {
+        var tuition = Number(document.getElementById("tuition").value);
+        var payment = Number(document.getElementById("payment").value);
+        var result = document.getElementById("result");
+
+        if (tuition <= 0 || payment <= 0) {
+            result.innerHTML = "Input must be greater than zero.";
+            result.style.color = "red";
+        }
+        else if (payment > tuition) {
+            result.innerHTML = "Payment cannot be greater than tuition.";
+            result.style.color = "red";
+        }
+        else {
+            var balance = tuition - payment;
+            result.innerHTML = "Remaining Balance: ₱" + balance.toFixed(2);
+            result.style.color = "green";
+        }
+    }
+</script>
+
+</body>
+</html>
